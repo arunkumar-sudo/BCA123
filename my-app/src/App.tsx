@@ -1,35 +1,10 @@
-import { useState, createContext, useContext } from 'react';
+import { useState, useContext } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link, useParams, Navigate } from 'react-router-dom';
 import LoginPage from './pages/Login.tsx';
 import EventsPage from './pages/Events.tsx';
 import UploadComponent from './components/UploadComponent.tsx';
-
-
-// Authentication Context
-interface AuthContextType {
-  isAuthenticated: boolean;
-  login: (email: string, password: string) => void;
-  logout: () => void;
-  uploadedFiles: UploadedFile[];
-  setUploadedFiles: React.Dispatch<React.SetStateAction<UploadedFile[]>>;
-}
-
-export const AuthContext = createContext<AuthContextType | undefined>(undefined);
-
-// Storage for uploaded files (simulating database)
-interface UploadedFile {
-  id: string;
-  name: string;
-  type: 'notes' | 'question-papers';
-  subjectId: string;
-  subjectName: string;
-  courseName: string;
-  semester: string;
-  size: number;
-  uploadDate: string;
-  description: string;
-  fileUrl: string; // In real app, this would be actual file URL
-}
+import { AuthContext, type UploadedFile } from './context/AuthContext';
+import { AuthProvider } from './context/AuthProvider';
 
 // Sample subject data for each course
 const courseSubjects: { [key: string]: { [key: string]: Array<{ id: string; name: string; code: string; credits: number }> } } = {
@@ -808,7 +783,7 @@ function SubjectPage({ courseName, color }: {
         </div>
         
                 <div className="mt-8 space-y-6">
-          <h2 className="text-2xl font-bold text-gray-900 mb-4">📤 Student Contributions</h2>
+          <h2 className="text-2xl font-bold text-gray-900 mb-4">Student Contributions</h2>
           <p className="text-gray-600 mb-6">Help your fellow students by sharing your study materials. All contributions are reviewed before publishing.</p>
           
           {/* Upload Toggle Button */}
@@ -1005,34 +980,11 @@ function HomePage() {
       </div>
       
       <div className="bg-gray-900 text-white p-8 mt-8">
-        <p className="text-center">© 2024 Academic Circle. All rights reserved.</p>
+        <p className="text-center">Copyright 2024 Academic Circle. All rights reserved.</p>
       </div>
     </div>
   );
 }
-
-// Auth Provider Component
-const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [uploadedFiles, setUploadedFiles] = useState<UploadedFile[]>([]);
-
-  const login = (email: string, password: string) => {
-    // Simulate login validation
-    if (email && password) {
-      setIsAuthenticated(true);
-    }
-  };
-
-  const logout = () => {
-    setIsAuthenticated(false);
-  };
-
-  return (
-    <AuthContext.Provider value={{ isAuthenticated, login, logout, uploadedFiles, setUploadedFiles }}>
-      {children}
-    </AuthContext.Provider>
-  );
-};
 
 // Protected Route Component
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {

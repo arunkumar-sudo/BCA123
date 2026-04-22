@@ -1,23 +1,10 @@
 import React, { useState, useRef } from 'react';
 import { CalendarIcon, MapPinIcon, UserGroupIcon, ClockIcon, XMarkIcon, PhotoIcon, ArrowRightIcon } from '@heroicons/react/24/outline';
-
-interface Event {
-  id: string;
-  title: string;
-  description: string;
-  date: string;
-  time: string;
-  location: string;
-  organizer: string;
-  registrationLink: string;
-  posterUrl: string;
-  category: 'academic' | 'cultural' | 'sports' | 'workshop' | 'other';
-  createdAt: string;
-}
+import type { Event, NewEvent } from '../types/events';
 
 interface EventsComponentProps {
   events: Event[];
-  onEventPosted: (event: Omit<Event, 'id' | 'createdAt'>) => void;
+  onEventPosted: (event: NewEvent) => void;
 }
 
 const EventsComponent: React.FC<EventsComponentProps> = ({ events, onEventPosted }) => {
@@ -59,7 +46,7 @@ const EventsComponent: React.FC<EventsComponentProps> = ({ events, onEventPosted
     setTimeout(() => {
       const newEvent = {
         ...formData,
-        posterUrl: previewUrl || '/default-event-poster.jpg'
+        posterUrl: previewUrl
       };
       onEventPosted(newEvent);
 

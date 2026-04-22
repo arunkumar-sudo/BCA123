@@ -2,9 +2,10 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import EventsComponent from '../components/EventsComponent.tsx';
 import { CalendarIcon, ArrowLeftIcon } from '@heroicons/react/24/outline';
+import type { Event, NewEvent } from '../types/events';
 
 const EventsPage: React.FC = () => {
-  const sampleEvents = [
+  const sampleEvents: Event[] = [
     {
       id: '1',
       title: 'Annual Tech Symposium 2024',
@@ -74,8 +75,8 @@ const EventsPage: React.FC = () => {
 
   const [events, setEvents] = useState(sampleEvents);
 
-  const handleEventPosted = (newEvent: any) => {
-    const eventWithId = {
+  const handleEventPosted = (newEvent: NewEvent) => {
+    const eventWithId: Event = {
       ...newEvent,
       id: Date.now().toString(),
       createdAt: new Date().toISOString()
